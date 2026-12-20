@@ -133,9 +133,9 @@ Runs stylelint plus `scripts/check-css.mjs`, which checks that every `var(--phoe
 
 ### CI
 
-`.github/workflows/checks.yaml` runs on pushes to `main`, on pull requests and on manual dispatch:
+`.github/workflows/checks.yaml` runs on pushes to `main`, on pull requests and merge groups:
 
 - `css-lint` runs the CSS lint above.
 - `ui-smoke` runs on Linux and Windows against the newest Firefox release (with the Nova UI on and off) and the newest ESR, using the versions pinned in the workflow; the Windows runs cover the `-moz-platform: windows` rules. On Linux it also runs `scripts/check-firefox-vars.mjs` against each Firefox (checks that the Firefox CSS variables the theme reads or overrides still exist there). When it fails, the screenshots, `pytest.log`, `junit.xml` and `geckodriver.log` are uploaded as a `ui-smoke-failure-<Linux|Windows>-<Firefox version>[-nova-<true|false>]` artifact.
 
-`.github/workflows/release.yaml` runs when a `v*` tag is pushed: it builds `phoenix_<tag>.zip` with `git archive` (files marked `export-ignore` in `.gitattributes` are left out) and attaches it to a new GitHub release.
+The root `VERSION` file holds the product version without `v` (currently `2`). A release tag must exactly match `v` plus that value. `.github/workflows/release.yaml` accepts integer tags such as `v2` and three-part versions such as `v2.1.0`. A suffix such as `-rc.1` marks a prerelease. After the same commit has successful `main` push checks, the workflow builds `phoenix_<tag>.zip` with `git archive` (files marked `export-ignore` in `.gitattributes` are left out) and attaches it to the GitHub release.
